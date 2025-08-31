@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Happy Birthday Adora!</title>
+  <title>Happy Birthday!</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -49,11 +49,11 @@
   </style>
 </head>
 <body>
-  <h1>🎉 Happy Birthday, Adora 🎂</h1>
-  <p>You’re awesome, Bean 🫘</p>
+  <h1 id="title">🎉 Happy Birthday! 🎂</h1>
+  <p id="subtitle">You’re awesome.</p>
   <div class="confetti">✨ 🎈 🎊 🎉</div>
 
-  <p style="max-width: 600px; margin: 20px auto; font-size: 1.2em;">
+  <p id="message" style="max-width: 600px; margin: 20px auto; font-size: 1.2em;">
     Wishing you the best on your special day. Thanks for being the kind of friend
     who makes things lighter, funnier, and better just by being around.
     Hope this year gives you more good memories, laughter, and all the little things
@@ -65,9 +65,18 @@
   <p id="output"></p>
 
   <script>
+    // Grab name from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const friendName = urlParams.get("name") || "Friend";
+
+    // Update title, subtitle, and message
+    document.getElementById("title").innerText = `🎉 Happy Birthday, ${friendName}! 🎂`;
+    document.getElementById("subtitle").innerText = `You’re awesome, ${friendName}.`;
+    document.getElementById("message").innerText = `Wishing you the best on your special day, ${friendName}. Thanks for being the kind of friend who makes things lighter, funnier, and better just by being around. Hope this year gives you more good memories, laughter, and all the little things that make life feel worth it.`;
+
+    // Birthday wishes
     const wishes = [
       "You make the world brighter 🌸",
-      "Bean power forever 🫘",
       "This year will be your best one yet ✨",
       "You deserve all the good vibes 💫",
       "Keep being amazing 🎉"
